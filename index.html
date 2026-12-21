@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>执勤期｜空勤人员个人执勤与休息恢复管理工具</title>
-  <meta name="description" content="执勤期是一款面向空勤人员的个人执勤、航班记录与休息恢复管理工具，帮助用户记录执勤、实际航班、休息恢复和近期工作负荷。" />
+  <title>执勤期｜空勤人员执勤期与休息期计算、航班记录</title>
+  <meta name="description" content="执勤期为飞行员、客舱乘务员和航空安全员提供免费的单次执勤期与休息期计算。会员可在本机保存执勤、休息、航班与非航班任务记录，按日期或航班号查询。" />
+  <link rel="canonical" href="https://duty.muxutelecom.com/" />
   <style>
     :root {
       --brand: #1b7cff;
@@ -21,7 +22,8 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
@@ -81,7 +83,7 @@
       gap: 22px;
       color: #40536c;
       font-size: 14px;
-      font-weight: 750;
+      font-weight: 600;
     }
 
     .nav-links a:hover { color: var(--brand-2); }
@@ -103,7 +105,7 @@
       color: var(--navy-2);
       background: #eaf3ff;
       font-size: 13px;
-      font-weight: 850;
+      font-weight: 650;
       margin-bottom: 20px;
     }
 
@@ -137,7 +139,7 @@
       min-height: 48px;
       padding: 0 20px;
       border-radius: 15px;
-      font-weight: 850;
+      font-weight: 650;
       border: 1px solid transparent;
     }
     .button.primary {
@@ -215,8 +217,8 @@
       font-weight: 950;
       margin-bottom: 14px;
     }
-    .card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.02em; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .card h3, .step h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.02em; }
+    .card p, .step p { margin: 0; color: var(--muted); font-size: 15px; }
 
     .workflow {
       display: grid;
@@ -279,15 +281,23 @@
       font-size: 14px;
     }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .email { color: var(--navy-2); font-weight: 850; }
+    .email { color: var(--navy-2); font-weight: 650; }
 
     @media (max-width: 900px) {
       .nav { height: 64px; }
-      .nav-links { display: none; }
-      .hero { grid-template-columns: 1fr; padding-top: 54px; gap: 34px; }
-      .hero-card { padding: 22px; }
+      .hero { grid-template-columns: minmax(0, 1fr); padding: 44px 0 12px; }
+      .hero-card { display: none; }
+      .notice { padding: 24px; }
+      .email { overflow-wrap: anywhere; }
+      .nav-links { display: flex; gap: 16px; }
+      .nav-links a:not([href="#privacy"]):not([href="#contact"]) { display: none; }
       .grid, .workflow, .notice, .legal { grid-template-columns: 1fr; }
       section { padding: 42px 0; }
+    }
+    @media (max-width: 380px) {
+      .lead { font-size: 16px; }
+      .button { padding: 0 12px; font-size: 14px; }
+      .nav-links { gap: 10px; font-size: 13px; }
     }
   </style>
 </head>
@@ -314,13 +324,13 @@
   <main id="top">
     <div class="container hero">
       <div>
-        <div class="eyebrow">空勤人员个人管理工具</div>
+        <div class="eyebrow">飞行员 · 客舱乘务员 · 航空安全员</div>
         <h1>执勤期</h1>
-        <p class="lead">面向空勤人员的个人执勤、航班记录与休息恢复管理工具。</p>
+        <p class="lead">按岗位计算执勤上限和最低休息时间。<br />按日期查看航班和非航班任务。</p>
         
         <div class="actions">
           <a class="button primary" href="#features">查看主要功能</a>
-          <a class="button secondary" href="#privacy">隐私与协议</a>
+          <a class="button secondary" href="#workflow">如何使用</a>
         </div>
       </div>
       <div class="hero-card" aria-label="执勤期应用图标">
@@ -334,39 +344,39 @@
       <div class="container">
         <div class="section-head">
           <div class="kicker">主要功能</div>
-          <h2>记录执勤、航班与恢复状态</h2>
-          <p>执勤期帮助飞行员、乘务员和航空安全员整理个人执勤、实际航班、休息恢复和近期工作负荷。</p>
+          <h2>执勤与休息，清晰记录</h2>
+          <p>计算和重新计算均免费。会员可在本机保存记录和照片凭证。</p>
         </div>
         <div class="grid">
           <article class="card">
             <div class="feature-icon">01</div>
-            <h3>个人执勤记录</h3>
-            <p>记录执勤开始、结束、任务类型和历史结果，便于回顾个人工作节奏。</p>
+            <h3>执勤期计算</h3>
+            <p>填写报到时间、航段数和机组配置，查看本次执勤时长和适用上限。</p>
           </article>
           <article class="card">
             <div class="feature-icon">02</div>
-            <h3>实际航班记录</h3>
-            <p>保存实际执行航班，关联航班时间、航段和航程历史。</p>
+            <h3>休息期计算</h3>
+            <p>选择休息类型，输入开始和结束时间，核对本次休息时长是否达到最低要求。</p>
           </article>
           <article class="card">
             <div class="feature-icon">03</div>
-            <h3>休息恢复管理</h3>
-            <p>记录休息时间与恢复状态，辅助用户关注近期恢复情况。</p>
+            <h3>航班快速录入</h3>
+            <p>再次输入保存过的航班号，可带入起降机场和参考时间。同号联程可以整套带入，也可以只选一段。</p>
           </article>
           <article class="card">
             <div class="feature-icon">04</div>
-            <h3>疲劳趋势参考</h3>
-            <p>基于个人记录提供趋势参考，帮助用户关注近期负荷变化。</p>
+            <h3>非航班任务</h3>
+            <p>记录学习、会议、复训等任务的起止时间，还可补充地点、备注和照片凭证。</p>
           </article>
           <article class="card">
             <div class="feature-icon">05</div>
-            <h3>数据备份与恢复</h3>
-            <p>支持本机数据备份与恢复，便于用户管理个人记录。</p>
+            <h3>日历与查询</h3>
+            <p>选中日期，查看当天的执勤、休息、航班和非航班任务。也可按日期范围和航班号查找航段。</p>
           </article>
           <article class="card">
             <div class="feature-icon">06</div>
-            <h3>多岗位适配</h3>
-            <p>面向飞行员、乘务员和航空安全员等空勤岗位使用。</p>
+            <h3>岗位与规则设置</h3>
+            <p>按岗位分别设置执勤上限和最低休息要求。切换岗位时，已保存的记录会保留。</p>
           </article>
         </div>
       </div>
@@ -376,29 +386,28 @@
       <div class="container">
         <div class="section-head">
           <div class="kicker">使用流程</div>
-          <h2>从执勤到恢复，形成个人周期记录</h2>
-          <p>以个人记录为中心，把执勤、航班、休息和恢复状态串联起来，帮助用户更清楚地了解自己的近期节奏。</p>
+          <h2>如何完成一次计算</h2>
         </div>
         <div class="workflow">
           <article class="step">
             <div class="step-number">1</div>
-            <h3>记录执勤</h3>
-            <p>保存执勤时间、岗位与任务类型。</p>
+            <h3>选择岗位</h3>
+            <p>在「我的」中选择当前岗位，核对规则设置。</p>
           </article>
           <article class="step">
             <div class="step-number">2</div>
-            <h3>记录航班</h3>
-            <p>整理实际执行航班和航段信息。</p>
+            <h3>填写时间</h3>
+            <p>在「计算」中选择执勤期或休息期，确认时区，填写时间和相关条件。</p>
           </article>
           <article class="step">
             <div class="step-number">3</div>
-            <h3>关注恢复</h3>
-            <p>记录休息时间，查看恢复状态。</p>
+            <h3>查看结果</h3>
+            <p>点击「开始计算」，核对本次时长与相应的上限或最低要求。</p>
           </article>
           <article class="step">
             <div class="step-number">4</div>
-            <h3>回顾趋势</h3>
-            <p>根据历史记录查看近期负荷变化。</p>
+            <h3>保存与回看</h3>
+            <p>会员可保存本次结果，之后在「记录」中按日期回看。</p>
           </article>
         </div>
       </div>
@@ -408,13 +417,13 @@
       <div class="container notice">
         <div>
           <div class="kicker" style="color:#8ec9ff;">重要说明</div>
-          <h2>仅作为个人记录与辅助参考</h2>
-          <p>执勤期不是运行控制系统，也不替代任何法规、公司手册或航空医学建议。</p>
+          <h2>计算结果仅供个人参考</h2>
+          <p>本工具按你输入的条件计算单次执勤期或休息期，不核查连续多日的累计限制。</p>
         </div>
         <ul class="notice-list">
-          <li>不替代适用法规或公司运行手册。</li>
-          <li>不替代值勤安排、运行控制要求或公司排班系统。</li>
-          <li>不提供医学诊断，疲劳趋势仅作个人辅助参考。</li>
+          <li>计算前，请确认岗位、规则设置和时间所属的时区。</li>
+          <li>跨日航班请核对起降日期，按实际时间修正带入的参考值。</li>
+          <li>实际执勤与休息安排以适用法规、公司运行手册和正式排班为准。</li>
         </ul>
       </div>
     </section>
@@ -423,17 +432,17 @@
       <div class="container">
         <div class="section-head">
           <div class="kicker">隐私与协议</div>
-          <h2>隐私与用户协议</h2>
-          <p>以下为官网展示用简要说明，正式 App 内将提供完整用户协议与隐私政策页面。</p>
+          <h2>记录保存与使用说明</h2>
+          <p>在 App 的「我的」→「关于」中，可查看完整的《隐私政策》和《用户协议》。</p>
         </div>
         <div class="legal">
           <article class="card">
             <h3>隐私政策摘要</h3>
-            <p>执勤期重视用户个人记录与数据安全。用户的执勤、航班、休息恢复等信息主要用于本机记录、统计和功能展示。若用户主动使用账号、云端备份或同步功能，相关数据将用于实现对应服务。</p>
+            <p>记录和照片凭证保存在本机，登录同一账号不会自动同步这些内容。账号信息用于登录、身份验证和会员权益核验。免费版使用 Google AdMob 展示横幅广告，可在「我的」中查看广告隐私设置。</p>
           </article>
           <article class="card">
             <h3>用户协议摘要</h3>
-            <p>用户应根据所在地区法规、公司运行手册和值勤安排自行判断并使用本工具。本应用提供的计算、趋势、提示和建议仅作为个人辅助参考，不构成运行放行、合规确认或医学判断。</p>
+            <p>执勤期与休息期计算免费。有效会员可新增、修改和保存本机记录，并享受免广告权益。会员权益失效后，仍可查看和删除已有本机记录。请核对输入信息，计算结果不构成运行放行或合规确认。</p>
           </article>
         </div>
       </div>
