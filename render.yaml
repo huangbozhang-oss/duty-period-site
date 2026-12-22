@@ -2,7 +2,7 @@ services:
   - type: web
     name: muxu-duty-site
     runtime: static
-    buildCommand: mkdir -p dist && cp index.html dist/index.html
+    buildCommand: mkdir -p dist && cp index.html apple-touch-icon.png duty-period-d1.png duty-period-share-v1.png favicon-32x32.png favicon.ico favicon.svg dist/
     staticPublishPath: ./dist
     domains:
       - duty.muxutelecom.com
